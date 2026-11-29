@@ -6,7 +6,7 @@
 # mp3+srt'yi <konu>/<dil>/ içine kopyalar ve "BITTI <konu> <dil>" yazar (commit/push çağıran yapar).
 DEPO=$(cd "$(dirname "$0")/.." && pwd)
 IS=/home/user/is
-SIRA="pekmez celeste tavsan lagari preveze fetih"
+SIRA="pekmez celeste preveze fetih"   # tavsan (Napolyon) ve lagari kullanıcı isteğiyle çıkarıldı (29 Kasım)
 DILLER="en:English es:Spanish ar:Arabic ur:Urdu ko:Korean"   # Rusça kullanıcı isteğiyle çıkarıldı (25 Kasım)
 for k in $SIRA; do
   for x in $DILLER; do
