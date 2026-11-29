@@ -131,7 +131,7 @@ def kelimeler(x, dil, ipucu):
     if _wm[0] is None:
         _wm[0] = WhisperModel(os.environ.get("WHISPER", "medium"), device="cpu", compute_type="int8")
     x16 = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)  # Whisper 16 kHz ister
-    segs, _ = _wm[0].transcribe(x16, language=dil, word_timestamps=True, beam_size=5, initial_prompt=(ipucu[:200] if dil == "ur" else None),
+    segs, _ = _wm[0].transcribe(x16, language=dil, word_timestamps=True, beam_size=5, initial_prompt=None,
                                 vad_filter=True, vad_parameters={"min_silence_duration_ms": 300}, condition_on_previous_text=False)
     return [(w.start, w.end, w.word) for s in segs for w in (s.words or [])]
 
