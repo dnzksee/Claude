@@ -36,7 +36,7 @@ def main(ayar, KD, SD, cikti):
               f"tpad=stop_mode=clone:stop_duration=5,trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
         o = f"{tmp}/p{i}.mov"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['b']:.3f}", "-i", s["f"], "-vf", vf,
-                        "-af", f"volume={0.22 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},afade=t=in:d=0.2,afade=t=out:st={d - 0.25:.4f}:d=0.25", "-ac", "2",
+                        "-af", f"volume={0.22 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},volume=0:enable='lt(t,0.4)',afade=t=in:st=0.4:d=0.5,afade=t=out:st={d - 0.8:.4f}:d=0.45", "-ac", "2",
                         "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", "-t", f"{d:.4f}", o], check=True)
         dosyalar.append(o)
     inp, fc, v, a = [], [], "[0:v]", "[0:a]"

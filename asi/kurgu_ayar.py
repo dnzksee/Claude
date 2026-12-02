@@ -16,5 +16,5 @@ KAPANIS_KLIP = (G("84176e39"), 0.0)                       # lale bahçesi (yedek
 KES = {1: (0.0, 5.0), 5: (0.0, 6.2), 31: (5.6, 4.4), 33: (2.6, 7.4), 43: (0.0, 5.0)}   # 31: soldaki doktor 5. sn de siliniyor; 33: doktorlar 1-2.5 sn arası karışıyor
 SECIM = {}
 YAVAS = {44: 1.6}
-SESSIZ = {40}                                            # kalabalıkta İngilizce "I'm sorry"
+SESSIZ = {6, 12, 17, 37, 40, 48}                         # 40: İngilizce konuşma; diğerleri: kullanıcı 'çat' sesi duydu
 ABONE_SN = 90

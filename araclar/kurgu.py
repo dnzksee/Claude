@@ -51,12 +51,20 @@ def artik_kes(y, sr, pencere=0.25):
         for i in range(1, n):
             if bas[i] < 0.03 and max(bas[i:] or [0]) > 0.1:
                 y = y[i * f:]; break
+    # Sonda: TTS bazen sessizlikten sonra kısa, çok yüksek bir patlama ekliyor (bölümün son cümlesi). Son 600 ms'de
+    # en az 80 ms'lik sessizlikten sonra gelen 350 ms'den kısa her şey atılır.
     m = len(y) // f
-    son = [tepe(m - 1 - i) for i in range(min(n, m))]
-    if son and son[0] > 0.15:
-        for i in range(1, len(son)):
-            if son[i] < 0.03:
-                y = y[:(m - i) * f]; break
+    son = [tepe(i) for i in range(max(0, m - 60), m)]
+    sessiz, kes = 0, None
+    for j in range(len(son) - 1, -1, -1):
+        if son[j] < 0.02:
+            sessiz += 1
+            if sessiz >= 8 and (len(son) - 1 - j - sessiz) * f < 0.35 * sr and max(son[j + sessiz:] or [0]) > 0.9:   # gerçek konuşma ~0.7, çöp patlama 1.0
+                kes = (max(0, m - 60) + j + 2) * f; break
+        else:
+            sessiz = 0
+    if kes:
+        y = y[:kes]
     return y
 
 
@@ -176,7 +184,8 @@ def render(P, KD, SD, cikti):
         vf = (f"{kr}setpts=PTS*{s['hiz']:.4f},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration=5,"
               f"trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
         af = (f"volume={0.28 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},asetpts=PTS-STARTPTS,"
-              f"afade=t=in:d=0.25,afade=t=out:st={d - 0.3:.4f}:d=0.3")
+              f"volume=0:enable='lt(t,0.5)',"
+              f"afade=t=in:st=0.5:d=0.6,afade=t=out:st={d - 0.9:.4f}:d=0.5")   # geçişlerde klip sesi yok
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['bas']:.3f}", "-i", s["dosya"], "-vf", vf, "-af", af,
                         "-ac", "2", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", "-t", f"{d:.4f}", o[:-4] + ".mov"], check=True)
         return o[:-4] + ".mov"
