@@ -54,12 +54,22 @@ def main(ayar, KD, SD, cikti):
         p = f"{tmp}/{ad}.png"; im.save(p); return p
     kel = A.KANCA.split(); satir, cur = [], ""
     for w_ in kel:
-        if len(cur + " " + w_) > 16 and cur:
+        if len(cur + " " + w_) > 14 and cur:
             satir.append(cur); cur = w_
         else:
             cur = (cur + " " + w_).strip()
     satir.append(cur)
-    ov.append((pngyaz("kanca", satir, 300, 112, ALTIN), 0.0, 2.5))
+    # Kanca = Short'un kapağı: ilk kare raflarda/TV'de küçük resim olarak görünür. Yazı ortadaki güvenli alanda
+    # (TV rafı üstten-alttan kırpıyor), arkasında yumuşak koyu bant.
+    kim = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bant = Image.new("L", (1, H), 0)
+    boy = 132; yuk = len(satir) * boy * 1.08; ky = getattr(A, "KANCA_Y", 1300); y0 = ky - yuk / 2
+    for y in range(H):
+        u = abs(y - ky) / (yuk / 2 + 160); bant.putpixel((0, y), int(150 * max(0.0, 1 - u ** 3)))
+    kim.alpha_composite(Image.merge("RGBA", [Image.new("L", (W, H), c) for c in (8, 6, 18)] + [bant.resize((W, H))]))
+    for j, s_ in enumerate(satir):
+        yazi(kim, s_, W / 2, y0 + boy * 0.54 + j * boy * 1.08, boy, ALTIN if j % 2 == 0 else BEYAZ, 1000)
+    kp = f"{tmp}/kanca.png"; kim.save(kp)
+    ov.append((kp, 0.0, 2.5))
     for s in segs:
         if s["k"] in A.BUYUK:
             a0 = max(2.6, s["t"] + 0.2)
