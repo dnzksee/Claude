@@ -63,6 +63,34 @@ def sure(f):
                                 capture_output=True, text=True).stdout)
 
 
+_bant = {}
+
+
+def bant(f):
+    """Klibin 4 fps'de algılanan görüntü yüksekliği listesi (Veo bazen siyah bantla açılıyor)."""
+    if f not in _bant:
+        import re
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-vf", "fps=4,cropdetect=24:1:0", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        hs = [int(h) for _, h, _, _ in re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", r)]
+        ih = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=height", "-of", "csv=p=0", f],
+                                capture_output=True, text=True).stdout)
+        _bant[f] = ([min(ih, h) for h in hs] or [ih], ih)
+    return _bant[f]
+
+
+def bantsiz(f, b, kaynak_sure, mx=1.5):
+    """Başlangıcı bantların açıldığı ana kaydırır; yer yoksa kullanılan aralıktaki bantları kırpar. → (b, kirp_oran)"""
+    hs, ih = bant(f)
+    acik = next((i for i, h in enumerate(hs) if h >= ih - 4), len(hs)) / 4
+    if b >= acik:
+        return b, 1.0
+    if sure(f) - (acik + 0.05) >= kaynak_sure / mx:
+        return acik + 0.05, 1.0
+    a, z = int(b * 4), int((b + kaynak_sure) * 4) + 1
+    return b, min(hs[a:z] or [ih]) / ih
+
+
 def yukle(yol, ad):
     spec = importlib.util.spec_from_file_location(ad, yol); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
@@ -78,8 +106,10 @@ def plan(P, KD, SD):
     toplam_pay = sum(p for _, _, p in A.KANCA_KLIP)
     for i, (a, b, p) in enumerate(A.KANCA_KLIP):
         f = klip(eslesme[str(a)][0]) if isinstance(a, int) else klip(a)
-        segs.append(dict(dosya=f, bas=b, L=Lk * p / toplam_pay, hiz=1.0, ses=0.0 if a in A.SESSIZ else 1, cumle=0 if i == 0 else None))
-    segs.append(dict(dosya=klip(A.BASLIK_KLIP[0]), bas=A.BASLIK_KLIP[1], L=3.0, hiz=1.0, ses=1, cumle=None, baslik=True))
+        Lp = Lk * p / toplam_pay; b, oran = bantsiz(f, b, Lp + X)
+        segs.append(dict(dosya=f, bas=b, L=Lp, hiz=1.0, oran=oran, ses=0.0 if a in A.SESSIZ else 1, cumle=0 if i == 0 else None))
+    fb = klip(A.BASLIK_KLIP[0]); bb, ob = bantsiz(fb, A.BASLIK_KLIP[1], 3.0 + X)
+    segs.append(dict(dosya=fb, bas=bb, L=3.0, hiz=1.0, oran=ob, ses=1, cumle=None, baslik=True))
     n = len(E.CUMLE)
     for k in range(1, n + 1):
         L0 = LEAD + vo[k] + 1.3
@@ -92,11 +122,14 @@ def plan(P, KD, SD):
             b, dmax = A.KES.get(k, (0.0, None)); dmax = dmax or (sure(f) - b)
             L = max(min(5, dmax * 1.35), L0)
         mx = A.YAVAS.get(k, 1.5)
+        b2, oran = bantsiz(f, b, min(dmax, L + X), mx)
+        if b2 != b:
+            dmax -= (b2 - b); b = b2
         hiz = min(max(1.0, (L + X) / dmax), mx)
         bekle = (L + X) - dmax * hiz
         if bekle > 0.3:
             bilgi.append(f"⚠ DONMA cümle {k}: {bekle:.1f} sn bekleme (klip {dmax:.1f} sn, yavaşlatma {hiz:.2f})")
-        segs.append(dict(dosya=f, bas=b, L=L, hiz=hiz, ses=0.0 if k in A.SESSIZ else 1, cumle=k, kart=A.KARTLAR.get(k),
+        segs.append(dict(dosya=f, bas=b, L=L, hiz=hiz, oran=oran, ses=0.0 if k in A.SESSIZ else 1, cumle=k, kart=A.KARTLAR.get(k),
                          kapanis=(k == n)))
     t = 0.0
     for s in segs:
@@ -113,7 +146,8 @@ def render(P, KD, SD, cikti):
 
     def parca(i):
         s = segs[i]; o = f"{tmp}/p{i:03d}.mp4"; d = s["L"] + X
-        vf = (f"setpts=PTS*{s['hiz']:.4f},scale={W}:{H}:flags=lanczos,fps={FPS},tpad=stop_mode=clone:stop_duration=5,"
+        kr = "" if s.get("oran", 1) >= 0.995 else f"crop=iw:ih*{s['oran']:.4f}:0:(ih-ih*{s['oran']:.4f})/2,"
+        vf = (f"{kr}setpts=PTS*{s['hiz']:.4f},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration=5,"
               f"trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
         af = f"volume={0.28 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},asetpts=PTS-STARTPTS"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['bas']:.3f}", "-i", s["dosya"], "-vf", vf, "-af", af,
@@ -219,7 +253,7 @@ if __name__ == "__main__":
     if "--plan" in sys.argv:
         E, A, segs, bilgi, vo, T = plan(P, KD, SD)
         for s in segs:
-            print(f"{s['t']:7.2f}  L={s['L']:.2f}  cümle={s.get('cumle')}  {os.path.basename(s['dosya'])[23:31]} @{s['bas']} x{s['hiz']:.2f}")
+            print(f"{s['t']:7.2f}  L={s['L']:.2f}  cümle={s.get('cumle')}  {os.path.basename(s['dosya'])[23:31]} @{s['bas']:.2f} x{s['hiz']:.2f} kırp={s.get('oran', 1):.2f}")
         print("\n".join(bilgi)); print(f"toplam {T:.1f} sn")
     else:
         render(P, KD, SD, out)
