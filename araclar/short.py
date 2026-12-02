@@ -9,7 +9,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kurgu import yazi, ALTIN, BEYAZ, bantsiz
+from kurgu import yazi, ALTIN, BEYAZ, bantsiz, yumusat
 
 W, H, FPS, X, BOSLUK = 1080, 1920, 24, 8 / 24, 0.3
 
@@ -36,7 +36,7 @@ def main(ayar, KD, SD, cikti):
               f"tpad=stop_mode=clone:stop_duration=5,trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
         o = f"{tmp}/p{i}.mov"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['b']:.3f}", "-i", s["f"], "-vf", vf,
-                        "-af", f"volume={0.22 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f}", "-ac", "2",
+                        "-af", f"volume={0.22 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},afade=t=in:d=0.2,afade=t=out:st={d - 0.25:.4f}:d=0.25", "-ac", "2",
                         "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", "-t", f"{d:.4f}", o], check=True)
         dosyalar.append(o)
     inp, fc, v, a = [], [], "[0:v]", "[0:a]"
@@ -76,7 +76,7 @@ def main(ayar, KD, SD, cikti):
     ort, sr = sf.read(f"{tmp}/o.wav", dtype="float32"); ses = np.zeros(len(ort), np.float32)
     for i, s in enumerate(segs):
         y, ysr = sf.read(f"{SD}/{s['k']:02d}.wav", dtype="float32")
-        y = np.interp(np.arange(0, len(y), ysr / sr), np.arange(len(y)), y).astype(np.float32)
+        y = yumusat(np.interp(np.arange(0, len(y), ysr / sr), np.arange(len(y)), y).astype(np.float32), sr)
         st = int((s["t"] + (0.25 if i == 0 else 0)) * sr); y = y[:max(0, len(ses) - st)]; ses[st:st + len(y)] += y
     ses *= 0.25 / max(1e-6, np.sqrt(np.mean(ses[np.abs(ses) > 0.02] ** 2)))
     zarf = np.convolve((np.abs(ses) > 0.01).astype(np.float32), np.ones(int(0.3 * sr)) / int(0.3 * sr), "same")

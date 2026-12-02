@@ -13,7 +13,7 @@ KARTLAR = {
     44: dict(ust="Latincede", buyuk="VACCA = İNEK", alt="vaccine: aşı", klip=(G("2c0ffb1e"), 5.0)),
 }
 KAPANIS_KLIP = (G("84176e39"), 0.0)                       # lale bahçesi (yedek çekim)
-KES = {1: (0.0, 5.0), 5: (0.0, 6.2), 43: (0.0, 5.0)}
+KES = {1: (0.0, 5.0), 5: (0.0, 6.2), 31: (5.6, 4.4), 33: (2.6, 7.4), 43: (0.0, 5.0)}   # 31: soldaki doktor 5. sn de siliniyor; 33: doktorlar 1-2.5 sn arası karışıyor
 SECIM = {}
 YAVAS = {44: 1.6}
 SESSIZ = {40}                                            # kalabalıkta İngilizce "I'm sorry"

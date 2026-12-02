@@ -42,6 +42,32 @@ def yazi(im, metin, cx, cy, boy, renk=BEYAZ, max_w=1700, golge=True):
     ImageDraw.Draw(im).text((x, y), metin, font=f, fill=renk, stroke_width=st, stroke_fill=MUREKKEP)
 
 
+def artik_kes(y, sr, pencere=0.25):
+    """Baştaki/sondaki komşu cümle artığını keser: ilk/son 250 ms içinde sessizliğe inen bir çukur varsa oradan."""
+    f = int(0.01 * sr); n = int(pencere * sr) // f
+    tepe = lambda i: float(np.abs(y[i * f:(i + 1) * f]).max()) if (i + 1) * f <= len(y) else 0.0
+    bas = [tepe(i) for i in range(n)]
+    if bas and bas[0] > 0.15:
+        for i in range(1, n):
+            if bas[i] < 0.03 and max(bas[i:] or [0]) > 0.1:
+                y = y[i * f:]; break
+    m = len(y) // f
+    son = [tepe(m - 1 - i) for i in range(min(n, m))]
+    if son and son[0] > 0.15:
+        for i in range(1, len(son)):
+            if son[i] < 0.03:
+                y = y[:(m - i) * f]; break
+    return y
+
+
+def yumusat(y, sr, gir=0.025, cik=0.06):
+    """Cümle parçalarının başında/sonunda çıt sesi olmasın diye artığı kes + kısa fade."""
+    y = artik_kes(y.copy(), sr); a, b = min(len(y), int(gir * sr)), min(len(y), int(cik * sr))
+    if a: y[:a] *= np.linspace(0, 1, a) ** 2
+    if b: y[-b:] *= np.linspace(1, 0, b) ** 2
+    return y
+
+
 def png(yol, ciz):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ciz(im); im.save(yol); return yol
 
@@ -149,7 +175,8 @@ def render(P, KD, SD, cikti):
         kr = "" if s.get("oran", 1) >= 0.995 else f"crop=iw:ih*{s['oran']:.4f}:0:(ih-ih*{s['oran']:.4f})/2,"
         vf = (f"{kr}setpts=PTS*{s['hiz']:.4f},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration=5,"
               f"trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
-        af = f"volume={0.28 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},asetpts=PTS-STARTPTS"
+        af = (f"volume={0.28 * s['ses']:.3f},aresample=48000,apad,atrim=duration={d:.4f},asetpts=PTS-STARTPTS,"
+              f"afade=t=in:d=0.25,afade=t=out:st={d - 0.3:.4f}:d=0.3")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['bas']:.3f}", "-i", s["dosya"], "-vf", vf, "-af", af,
                         "-ac", "2", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", "-t", f"{d:.4f}", o[:-4] + ".mov"], check=True)
         return o[:-4] + ".mov"
@@ -226,7 +253,7 @@ def render(P, KD, SD, cikti):
         if k is None:
             continue
         y, ysr = sf.read(f"{SD}/{k:02d}.wav", dtype="float32")
-        y = np.interp(np.arange(0, len(y), ysr / sr), np.arange(len(y)), y).astype(np.float32)
+        y = yumusat(np.interp(np.arange(0, len(y), ysr / sr), np.arange(len(y)), y).astype(np.float32), sr)
         i = int((s["t"] + LEAD) * sr); y = y[:max(0, len(ses) - i)]; ses[i:i + len(y)] += y
         zaman.append((k, s["t"] + LEAD, s["t"] + LEAD + len(y) / sr))
     ses *= 0.25 / max(1e-6, np.sqrt(np.mean(ses[np.abs(ses) > 0.02] ** 2)))

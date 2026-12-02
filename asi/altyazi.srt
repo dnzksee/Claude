@@ -19,7 +19,7 @@ Kurtulanların yüzünde ise ömür boyu kalan izler oluyordu.
 Krallar, prensler, köylüler... Kimse güvende değildi.
 
 6
-00:00:35,070 --> 00:00:40,160
+00:00:35,070 --> 00:00:40,100
 Ama dünyanın bir köşesinde, insanlar bu hastalığa karşı bir yöntem biliyordu.
 
 7
@@ -43,11 +43,11 @@ Ama onun için çiçek hastalığı, çok kişisel bir yaraydı.
 Birkaç yıl önce kardeşini bu hastalık yüzünden kaybetmişti.
 
 12
-00:01:11,420 --> 00:01:17,025
+00:01:11,420 --> 00:01:16,940
 Kendisi de hastalığa yakalanmış, yüzünde izler kalmış, kirpiklerini kaybetmişti.
 
 13
-00:01:18,575 --> 00:01:22,315
+00:01:18,575 --> 00:01:22,245
 İstanbul'da Lady Mary, şaşırtıcı bir şey fark etti.
 
 14
@@ -59,7 +59,7 @@ Burada çiçek hastalığı, Avrupa'daki kadar korkulan bir şey değildi.
 Çünkü İstanbul'da insanlar, çocuklarını hastalıktan korumak için bir yöntem uyguluyordu.
 
 16
-00:01:37,105 --> 00:01:39,525
+00:01:37,105 --> 00:01:39,485
 Buna aşılama deniyordu.
 
 17
@@ -143,7 +143,7 @@ Sonra 1721'de, Londra'da büyük bir çiçek salgını başladı.
 Lady Mary bu kez, küçük kızını da kraliyet doktorlarının gözü önünde aşılattı.
 
 37
-00:03:37,085 --> 00:03:40,960
+00:03:37,085 --> 00:03:40,915
 Kız sağlıklı bir şekilde iyileşti. Doktorlar şaşkındı.
 
 38
@@ -163,7 +163,7 @@ Sonra 1722'de, prensesin iki kızı da aşılandı.
 Kraliyet ailesinin aşılanması, herkesin fikrini değiştirdi.
 
 42
-00:04:03,530 --> 00:04:07,895
+00:04:03,530 --> 00:04:07,830
 Aşılama, İngiltere'den Avrupa'ya ve Amerika'ya yayıldı.
 
 43
@@ -179,7 +179,7 @@ Yıllar sonra, 1796'da İngiliz doktor Edward Jenner, daha güvenli bir yöntem 
 Latincede inek, "vacca" demekti. Aşının birçok dildeki adı, "vaccine", buradan geldi.
 
 46
-00:04:29,515 --> 00:04:35,210
+00:04:29,515 --> 00:04:35,155
 Ama bu yolculuğun Avrupa'daki ilk adımı, bir İstanbul mahallesinde atılmıştı.
 
 47
@@ -195,5 +195,5 @@ Aşılar sayesinde 1980'de, Dünya Sağlık Örgütü bu hastalığın dünyadan
 Ve bu büyük zaferin hikâyesinde, İstanbul'un ve meraklı bir kadının da yeri var.
 
 50
-00:04:57,610 --> 00:05:03,910
+00:04:57,610 --> 00:05:03,880
 Sizce tarihte başka hangi buluşlar, unutulmuş bir yerden çıkmış olabilir? Yorumlarda buluşalım.
