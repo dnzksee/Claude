@@ -17,6 +17,9 @@ import soundfile as sf
 ANAHTAR = os.environ["GEMINI_API_KEY"].replace("buraya_yeni_anahtar", "").strip().strip("'\"=").strip()  # ortamda kalan yer tutucuyu temizle
 TTS = "gemini-3.8-flash-tts"
 METIN_MODEL = "gemini-3.8-flash"
+METIN_YEDEK = "gemini-3.5-flash"   # yalnızca yazıya dökme kontrolü için
+METIN_MODELLER = [METIN_MODEL, METIN_YEDEK, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+_metin_bitti = set()
 SR = 24000
 ESIK = 0.85
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
@@ -39,7 +42,11 @@ def _post(model, body, aralik=0.0):
         time.sleep(bekle)
     for deneme in range(8):
         _son[0] = time.time()
-        r = requests.post(URL.format(model), json=body, headers={"x-goog-api-key": ANAHTAR}, timeout=300)
+        try:
+            r = requests.post(URL.format(model), json=body, headers={"x-goog-api-key": ANAHTAR}, timeout=300)
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            time.sleep(15)   # ağ/zaman aşımı: yeniden dene
+            continue
         if r.status_code == 200:
             return r.json()
         if r.status_code == 429:
@@ -50,6 +57,8 @@ def _post(model, body, aralik=0.0):
         if r.status_code == 402:
             raise KrediBitti(f"{model}: Gemini ön ödemeli kredi bitti (AI Studio'dan yüklenmeli)")
         if r.status_code >= 500:
+            if model != TTS and deneme >= 2:
+                break
             time.sleep(10)
             continue
         raise RuntimeError(f"{model} {r.status_code}: {r.text[:300]}")
@@ -93,7 +102,18 @@ def dokum(x, diladi):
              "(Urdu in Urdu/Arabic script, never Devanagari). Write numbers as digits. Output only the transcription.")
     body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(b.getvalue()).decode()}},
                                     {"text": istem}]}]}
-    d = _post(METIN_MODEL, body, aralik=1.0)
+    d = None
+    for m in METIN_MODELLER:   # yalnızca yazıya dökme kontrolü: biri yoğun (503) ya da günlük kotası dolmuşsa sıradakine geç (TTS değişmez)
+        if m in _metin_bitti:
+            continue
+        try:
+            d = _post(m, body, aralik=1.0); break
+        except KotaBitti:
+            _metin_bitti.add(m)
+        except RuntimeError:
+            pass
+    if d is None:
+        raise KotaBitti("yazıya dökme modellerinin hepsi dolu/yoğun")
     try:
         return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]).strip()
     except (KeyError, IndexError):
@@ -111,7 +131,7 @@ def kelimeler(x, dil, ipucu):
     if _wm[0] is None:
         _wm[0] = WhisperModel(os.environ.get("WHISPER", "medium"), device="cpu", compute_type="int8")
     x16 = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)  # Whisper 16 kHz ister
-    segs, _ = _wm[0].transcribe(x16, language=dil, word_timestamps=True, beam_size=5, initial_prompt=(ipucu[:200] if dil == "ur" else None),
+    segs, _ = _wm[0].transcribe(x16, language=dil, word_timestamps=True, beam_size=5, initial_prompt=None,
                                 vad_filter=True, vad_parameters={"min_silence_duration_ms": 300}, condition_on_previous_text=False)
     return [(w.start, w.end, w.word) for s in segs for w in (s.words or [])]
 
@@ -212,7 +232,7 @@ class Proje:
             ks = list(range(kes[g], kes[g + 1]))
             if all(os.path.exists(self.yol(k)) for k in ks):
                 continue
-            for deneme in range(3):
+            for deneme in range(int(os.environ.get("GRUP_DENEME", "2"))):  # ücretsiz kotada (10/gün) boşa harcamamak için 2
                 ham = f"{self.d}/ham{g}.wav"
                 if deneme == 0 and os.path.exists(ham):
                     x = sf.read(ham, dtype="float32")[0]
