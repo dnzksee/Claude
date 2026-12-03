@@ -31,6 +31,7 @@ Durum: ✅ yapıldı · 🎬 yapılıyor · ⬜ sırada
 - ⬜ Galileo'nun Yargılanması — "'Dünya dönüyor' dediği için ev hapsinde öldü."
 
 ## Gizemler
+- 🎬 Şeytanın Ayak İzleri (Devon, 1855) — "Bir gece karda, çatıların üstünden geçen izler belirdi."
 - ⬜ Tunguska Patlaması (1908) — "80 milyon ağaç bir anda devrildi."
 - ⬜ Kayıp Koloni Roanoke (1590) — "115 kişi kayboldu, geriye tek bir kelime kaldı."
 - ✅ Mary Celeste Hayalet Gemisi (1872) — "Masada yemekler duruyordu… ama gemide kimse yoktu."
