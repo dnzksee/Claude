@@ -12,3 +12,4 @@ asi/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 gobeklitepe/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 seytan/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 tarim/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
+kaspar/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
