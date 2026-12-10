@@ -31,6 +31,7 @@ Durum: ✅ yapıldı · 🎬 yapılıyor · ⬜ sırada
 - ⬜ Galileo'nun Yargılanması — "'Dünya dönüyor' dediği için ev hapsinde öldü."
 
 ## Gizemler
+- 🎬 Flannan Adaları Deniz Feneri (1900) — "Üç bekçi bir adada iz bırakmadan kayboldu."
 - 🎬 Kaspar Hauser (1828) — "Meydanda elinde mektupla beliren, karanlıkta büyümüş çocuk."
 - 🎬 Tarım Mumyaları (Çin) — "Çin çölünde 4000 yıllık kızıl saçlı mumyalar."
 - 🎬 Şeytanın Ayak İzleri (Devon, 1855) — "Bir gece karda, çatıların üstünden geçen izler belirdi."
