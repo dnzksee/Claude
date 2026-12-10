@@ -32,7 +32,7 @@ göbeklitepe, göbekli tepe, şanlıurfa, dünyanın en eski tapınağı, arkeol
 ```
 **Etiketler (#)**
 ```
-#göbeklitepe #şanlıurfa #arkeoloji #enesktapınak #anadolu #tarihöncesi #ilginçtarih #tarih #animasyon #kroniknâme
+#göbeklitepe #şanlıurfa #arkeoloji #eneskitapınak #anadolu #tarihöncesi #ilginçtarih #tarih #animasyon #kroniknâme
 ```
 
 ---
