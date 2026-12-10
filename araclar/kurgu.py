@@ -51,18 +51,18 @@ def artik_kes(y, sr, pencere=0.25):
         for i in range(1, n):
             if bas[i] < 0.03 and max(bas[i:] or [0]) > 0.1:
                 y = y[i * f:]; break
-    # Sonda: TTS bazen sessizlikten sonra kısa, çok yüksek bir patlama ekliyor (bölümün son cümlesi). Son 600 ms'de
-    # en az 80 ms'lik sessizlikten sonra gelen 350 ms'den kısa her şey atılır.
-    m = len(y) // f
-    son = [tepe(i) for i in range(max(0, m - 60), m)]
-    sessiz, kes = 0, None
-    for j in range(len(son) - 1, -1, -1):
-        if son[j] < 0.02:
-            sessiz += 1
-            if sessiz >= 8 and (len(son) - 1 - j - sessiz) * f < 0.35 * sr and max(son[j + sessiz:] or [0]) > 0.9:   # gerçek konuşma ~0.7, çöp patlama 1.0
-                kes = (max(0, m - 60) + j + 2) * f; break
-        else:
-            sessiz = 0
+    # Sonda: TTS bölüm sonuna kısa (~0.2-0.4 sn), tavana vuran (≈1.0) bir patlama ekliyor. Gerçek konuşma ~0.7'yi
+    # geçmez. Son 600 ms'de ilk ≥0.95'lik pencereyi bul; sonrası 0.45 sn'den kısaysa ondan önceki sessizlikten kes.
+    m = len(y) // f; bas0 = max(0, m - 60)
+    son = [tepe(i) for i in range(bas0, m)]
+    kes = None
+    for j, v in enumerate(son):
+        if v >= 0.95 and (len(son) - j) * f <= 0.45 * sr:
+            k = j
+            while k > 0 and son[k - 1] >= 0.05:
+                k -= 1
+            kes = (bas0 + k) * f
+            break
     if kes:
         y = y[:kes]
     return y
