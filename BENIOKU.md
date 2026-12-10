@@ -25,13 +25,13 @@ Ses asla hızlandırılmaz ya da yavaşlatılmaz. Yeni videolar Google Drive'a y
 3. **Hikâye:** Bölümler hâlinde, orta tempo. Yaklaşık 1:30'da "Abone ol" butonu.
 4. **Kapanış:** Yoruma davet eden soru ve kanal kartı.
 Shorts: ilk 1-2 saniyede ekranda büyük soru ya da şaşırtıcı cümle.
-Her uzun videodan 2 güçlü Short kesin; konunun gerçekten üçüncü bir "nasıl yani?" anı varsa 3. Short. Her konuda kaç Short çıkacağı önceden kullanıcıya söylenir. Her biri tek bir şaşırtıcı ayrıntı, "bunu bilmiyordum" dedirten başlık, ekrandaki yazılar düz (eğik değil).
+Her uzun videodan TEK, vurucu bir Short çıkar (Aralık 2026 kararı; önceki 2-3 Short kuralının yerine). Videonun en şaşırtıcı anı seçilir. Her biri tek bir şaşırtıcı ayrıntı, "bunu bilmiyordum" dedirten başlık, ekrandaki yazılar düz (eğik değil).
 Yükleme takvimi: uzun video 1. gün, Short'lar sonraki günlerde günde birer tane.
-Short süresi en fazla 25-30 saniye (daha uzunu izleyiciyi sıkıyor).
+Short süresi yaklaşık 20 saniye (Aralık 2026 kararı; daha uzunu izleyiciyi sıkıyor).
 Short kanca yazısı somut olur ve olayın kendisini söyler ("ORDU KUŞLARA YENİLDİ!", "ROKETLE UÇTU!"); bağlamsız alıntı kullanılmaz.
 Short'un ilk karesi, kanca yazısının anlattığını gösteren en hareketli sahne olur (sakin sahneyle açılmaz). Dans Short'u (15 B) böyleydi; Lagari Short'u (21) değildi.
 Short'lar günde en fazla 1 tane yüklenir; uzun videoyla aynı gün yüklenmez.
-Her video bitince (sorulmadan) uzun video ve 3 Short için başlık, açıklama (uzun videoda bölüm zamanlarıyla) ve etiketler verilir; etiketler hem virgüllü hem # ile. Ayrıca `<konu>/yayin/youtube.md` dosyasına yazılır.
+Her video bitince (sorulmadan) uzun video ve Short için başlık, açıklama (uzun videoda bölüm zamanlarıyla) ve etiketler verilir; etiketler hem virgüllü hem # ile. Ayrıca `<konu>/yayin/youtube.md` dosyasına yazılır.
 Short başlıkları 80-100 karakter (#shorts dahil, YouTube sınırı 100): olayı merak uyandıran tek bir cümleyle anlatır, sonunda bir emoji + #shorts.
 Evliya Çelebi gibi kaynakların doğruluğu videoda tartışılmaz; hikâye kaynağın anlattığı gibi aktarılır ("Evliya Çelebi'ye göre").
 Videolarda fotoğraf kullanılmaz (küçük çözünürlük TV'de bulanık görünüyor); her sahne Veo videosu olur, eksik sahne için yeniden video istenir.
