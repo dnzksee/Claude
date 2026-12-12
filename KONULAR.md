@@ -33,7 +33,7 @@ Durum: ✅ yapıldı · 🎬 yapılıyor · ⬜ sırada
 ## Gizemler
 - 🎬 Flannan Adaları Deniz Feneri (1900) — "Üç bekçi bir adada iz bırakmadan kayboldu."
 - 🎬 Kaspar Hauser (1828) — "Meydanda elinde mektupla beliren, karanlıkta büyümüş çocuk."
-- 🎬 Tarım Mumyaları (Çin) — "Çin çölünde 4000 yıllık kızıl saçlı mumyalar."
+- ✅ Tarım Mumyaları (Çin) — "Çin çölünde 4000 yıllık kızıl saçlı mumyalar."
 - ✅ Şeytanın Ayak İzleri (Devon, 1855) — "Bir gece karda, çatıların üstünden geçen izler belirdi."
 - ⬜ Tunguska Patlaması (1908) — "80 milyon ağaç bir anda devrildi."
 - ⬜ Kayıp Koloni Roanoke (1590) — "115 kişi kayboldu, geriye tek bir kelime kaldı."
