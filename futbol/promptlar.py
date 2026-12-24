@@ -4,7 +4,7 @@ STYLE = ("Style: premium hand-drawn 2D animated feature film, thick clean black 
          "gothic mood: cold blue-grey mist and gas-lamp light in the early scenes, warm golden light when freedom comes, "
          "long shadows, volumetric light rays, deep foreground-midground-background layering, subtle film grain, smooth "
          "professional camera movement like a crane, Steadicam or dolly on a big film set. Smooth natural character "
-         "animation, people never glide or slide, footballs move with realistic physics, one continuous shot with no "
+         "animation, people never glide or slide, there is only ONE football in the scene unless stated otherwise, it keeps exactly the same realistic size (about 22 cm, smaller than a person's head) from the first to the last frame, never grows, never shrinks, never duplicates, never floats, it obeys gravity and rolls and bounces realistically, one continuous shot with no "
          "scene cuts, the place never changes, 16:9. Family-friendly: no blood, no violence shown. No text, no "
          "subtitles, no dialogue, no speech, no logos, no flags, no team crests.")
 IST = ("Istanbul around 1900: Kadıköy and Moda with wooden Ottoman houses with bay windows, gas street lamps, cobbled "
