@@ -312,20 +312,27 @@ REFERANS = (f"Character reference sheet, 2D hand-drawn animated feature film sty
             f"and a head close-up, consistent design. No text, no labels.")
 
 if __name__ == "__main__":
+    LISTE = ", ".join(f"**SM{n:02d}**" for n, (_, _, p) in enumerate(B, 1) if PASA in p) + "  _(SM01: arkadan siluet, isteğe bağlı)_"
     out = ["# Samsun'a Çıkış 1919 — Veo prompt'ları (gotik dönem sineması)\n",
            "## ⭐ ÖNCE: Paşa'nın karakter referansı (tutarlılık için en önemli adım)",
            "1. Gemini'de **resim** olarak aşağıdaki prompt'u üret. Yüz, kalpak, üniforma tam istediğimiz gibi olana kadar yeniden üret.",
            "2. Beğendiğin referans resmini sakla. **Paşa'nın geçtiği her klipte** (aşağıda 👤 işaretli) Veo'ya bu resmi **referans görsel olarak ekle**, sonra prompt'u yapıştır.",
            "3. Referans olmadan da prompt'larda aynı tarif kelimesi kelimesine var, ama resimle çok daha tutarlı olur.\n",
            f"```\n{REFERANS}\n```\n",
+           "## 👤 Paşa'nın olduğu klipler (referans görseli eklenecek)\n" + LISTE + "\n",
            "Her klip **ayrı yeni video**, **16:9 yatay**. Dosyaları numarasıyla kaydet (`SM01.mp4`, `SM02.mp4`…).",
            f"Cümle {', '.join(map(str, CIZIM))} için klip gerekmiyor; kartları ben çiziyorum. "
            "3 parti: **1. parti SM01–SM27**, **2. parti SM28–SM54**, **3. parti SM55–son**.\n"]
     for n, (c, oz, p) in enumerate(B, 1):
         if n in (1, 28, 55):
             out.append(f"\n# ===== {(n - 1) // 27 + 1}. PARTİ =====\n")
-        isaret = " 👤" if PASA in p else ""
-        out.append(f"## SM{n:02d}{isaret} · {'kanca' if c == 0 else 'cümle ' + str(c)} — {oz}\n```\n{p}\n```\n")
+        if PASA in p:
+            bas = f"## 👤 SM{n:02d} · PAŞA VAR → REFERANS GÖRSELİ EKLE"
+        elif n == 1:
+            bas = f"## 👤? SM{n:02d} · Paşa arkadan siluet → referans görseli isteğe bağlı"
+        else:
+            bas = f"## SM{n:02d} · Paşa yok → görselsiz üret"
+        out.append(f"{bas}\n_{'kanca' if c == 0 else 'cümle ' + str(c)} — {oz}_\n```\n{p}\n```\n")
     open("promptlar.md", "w").write("\n".join(out))
     eksik = [i for i in range(1, 88) if i not in {c for c, _, _ in B} | set(CIZIM)]
     print(len(B), "klip,", sum(PASA in p for _, _, p in B), "Paşa'lı, eksik:", eksik)
