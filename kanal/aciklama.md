@@ -19,7 +19,7 @@ Kroniknâme'de unutulmuş olayları, kayıp medeniyetleri ve çözülememiş giz
 📜 Unutulmuş tarih ve şaşırtıcı ilkler
 ⚔️ Tarihi değiştiren sıra dışı anlar
 
-Her hafta yeni bir belgesel, her gün kısa bir gizem (Shorts).
+Düzenli olarak yeni belgeseller ve kısa gizemler (Shorts).
 Efsaneyi gerçekten ayırıyor, kaynaklara sadık kalıyoruz.
 
 Abone ol, bildirimleri aç; tarihin bir sonraki karanlık sayfasını birlikte açalım.
