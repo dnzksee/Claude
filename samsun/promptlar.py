@@ -15,8 +15,8 @@ MODERN = "2D cartoon animation in the same hand-drawn style, set in the present 
 
 PASA = ("the same Ottoman general in every shot: a slim, upright man of 38 of medium height, light ash-blond hair "
         "combed straight back, strikingly pale ice-blue eyes under strong, slightly upward-slanting fair eyebrows, high "
-        "prominent cheekbones, a lean angular face with a straight nose and thin firm lips, completely clean-shaven (no "
-        "mustache, no beard), a calm, piercing, determined gaze and a dignified posture; he wears a tall light-grey "
+        "prominent cheekbones, a lean angular face with a straight nose and thin firm lips, a neat, thin, well-trimmed light-blond "
+        "mustache (no beard), a calm, piercing, determined gaze and a dignified posture; he wears a tall light-grey "
         "astrakhan kalpak (never a fez), a well-tailored khaki-olive 1919 Ottoman Army general's uniform with a high "
         "collar and red collar tabs, a brown leather Sam Browne belt and dark leather riding boots, and outdoors a long "
         "dark grey-green military greatcoat")
