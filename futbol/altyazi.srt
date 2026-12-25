@@ -11,7 +11,7 @@
 Limana her gün dünyanın dört bir yanından gemiler yanaşıyordu.
 
 4
-00:00:26,389 --> 00:00:30,479
+00:00:26,390 --> 00:00:30,480
 Ve bu gemilerle birlikte, İngiliz denizciler tuhaf bir oyun da getirdi.
 
 5
@@ -171,169 +171,169 @@ Hakemin düdüğü çaldı. Ve ilk Türk futbol takımı, tarihindeki ilk maça 
 Rakipleri çok daha tecrübeliydi.
 
 44
-00:04:14,876 --> 00:04:18,096
+00:04:13,792 --> 00:04:17,012
 Siyah Çoraplılar ise ilk kez gerçek bir rakiple oynuyordu.
 
 45
-00:04:19,646 --> 00:04:24,476
+00:04:18,562 --> 00:04:23,392
 Maç, ağır bir yenilgiyle sonuçlandı. Kaynaklara göre skor 5-0'dı.
 
 46
-00:04:26,026 --> 00:04:28,536
+00:04:24,942 --> 00:04:27,452
 Ama asıl sürpriz, maçtan sonra geldi.
 
 47
-00:04:31,026 --> 00:04:33,326
+00:04:29,942 --> 00:04:32,242
 Maçın haberi kısa sürede yetkililere ulaştı.
 
 48
-00:04:34,964 --> 00:04:37,754
+00:04:33,879 --> 00:04:36,669
 Anlatılanlara göre, polisler sahaya geldi.
 
 49
-00:04:39,964 --> 00:04:41,474
+00:04:38,879 --> 00:04:40,389
 Gençler dört bir yana kaçtı.
 
 50
-00:04:43,879 --> 00:04:46,129
+00:04:42,795 --> 00:04:45,645
 Fuad Hüsnü yakalandı ve sorguya götürüldü.
 
 51
-00:04:48,879 --> 00:04:53,689
+00:04:47,795 --> 00:04:52,635
 Bu, Türk gençlerinin futbol oynamasının o dönemde ne kadar riskli olduğunu gösteriyordu.
 
 52
-00:04:55,239 --> 00:04:59,919
+00:04:54,185 --> 00:04:58,515
 Siyah Çoraplılar dağıldı. Takım, tek maçlık bir hikâye olarak kaldı.
 
 53
-00:05:01,469 --> 00:05:06,049
+00:05:00,065 --> 00:05:04,025
 Ama o gün sahaya çıkan gençler, imkânsız denen bir şeyi başarmıştı.
 
 54
-00:05:07,599 --> 00:05:10,839
+00:05:05,575 --> 00:05:08,675
 İlk kez bir Türk futbol takımı, gerçek bir maça çıkmıştı.
 
 55
-00:05:12,583 --> 00:05:14,573
+00:05:10,558 --> 00:05:12,498
 Yasaklar futbol sevgisini bitirmedi.
 
 56
-00:05:17,566 --> 00:05:21,476
+00:05:15,541 --> 00:05:19,611
 Bazı Türk gençleri, yabancı takımlarda takma isimlerle oynamaya başladı.
 
 57
-00:05:23,026 --> 00:05:26,746
+00:05:21,161 --> 00:05:25,031
 Sahada İngiliz gibi görünüyor, gerçek kimliklerini saklıyorlardı.
 
 58
-00:05:28,296 --> 00:05:31,776
+00:05:26,581 --> 00:05:30,331
 Futbol, İstanbul'un gençleri arasında gizli bir tutkuya dönüştü.
 
 59
-00:05:33,488 --> 00:05:37,978
+00:05:32,043 --> 00:05:36,533
 Ve bu tutku, bir okulun koridorlarında yeniden filizlendi.
 
 60
-00:05:39,528 --> 00:05:45,018
+00:05:38,083 --> 00:05:43,573
 1905 yılı. İstanbul'un köklü okullarından Galatasaray Mekteb-i Sultanisi.
 
 61
-00:05:46,568 --> 00:05:50,498
+00:05:45,123 --> 00:05:49,053
 Ali Sami adında bir öğrenci, sınıf arkadaşlarını topladı.
 
 62
-00:05:52,048 --> 00:05:56,478
+00:05:50,603 --> 00:05:55,033
 Ders arasında, sınıflardan birinde bir futbol takımı kurmaya karar verdiler.
 
 63
-00:05:58,028 --> 00:06:00,323
+00:05:56,583 --> 00:05:58,878
 Takımın adı için uzun tartıştılar.
 
 64
-00:06:03,028 --> 00:06:06,248
+00:06:01,583 --> 00:06:04,803
 Sonunda okullarının adını seçtiler: Galatasaray.
 
 65
-00:06:08,028 --> 00:06:10,718
+00:06:06,583 --> 00:06:09,273
 Bu takım, Siyah Çoraplılar gibi dağılmadı.
 
 66
-00:06:12,268 --> 00:06:17,338
+00:06:10,823 --> 00:06:15,893
 Galatasaray, bugüne kadar varlığını sürdüren ilk Türk futbol kulüplerinden biri oldu.
 
 67
-00:06:18,888 --> 00:06:24,748
+00:06:17,443 --> 00:06:23,303
 Ama onlar da başta temkinliydi. Maçlarını sessizce oynuyor, dikkat çekmemeye çalışıyorlardı.
 
 68
-00:06:26,464 --> 00:06:31,374
+00:06:25,020 --> 00:06:29,929
 Sonra 1908'de, her şeyi değiştiren bir gelişme yaşandı.
 
 69
-00:06:32,924 --> 00:06:34,714
+00:06:31,479 --> 00:06:33,269
 İkinci Meşrutiyet ilan edildi.
 
 70
-00:06:36,924 --> 00:06:39,984
+00:06:35,479 --> 00:06:38,539
 Basın, toplanma ve dernek kurma özgürlüğü genişledi.
 
 71
-00:06:41,534 --> 00:06:44,454
+00:06:40,089 --> 00:06:43,009
 Futbol, gölgelerden çıkıp güneşe kavuştu.
 
 72
-00:06:46,518 --> 00:06:49,398
+00:06:45,073 --> 00:06:47,953
 Yeni kulüpler birbiri ardına sahneye çıktı.
 
 73
-00:06:50,948 --> 00:06:55,388
+00:06:49,503 --> 00:06:53,943
 1907'de gizlice kurulan Fenerbahçe, artık açıkça sahadaydı.
 
 74
-00:06:56,938 --> 00:07:02,418
+00:06:55,493 --> 00:07:00,973
 1903'te bir jimnastik kulübü olarak kurulan Beşiktaş da kısa süre sonra futbola başladı.
 
 75
-00:07:03,968 --> 00:07:07,398
+00:07:02,523 --> 00:07:05,953
 Kadıköy'ün çayırları, artık Türk gençlerinin sesleriyle doluydu.
 
 76
-00:07:08,948 --> 00:07:12,578
+00:07:07,503 --> 00:07:11,133
 O yıllarda İstanbul'da, İngilizlerin kurduğu bir futbol ligi vardı.
 
 77
-00:07:14,294 --> 00:07:17,274
+00:07:12,849 --> 00:07:15,829
 Yıllarca bu ligde yabancı takımlar şampiyon olmuştu.
 
 78
-00:07:19,278 --> 00:07:23,823
+00:07:17,833 --> 00:07:22,378
 Ama 1908-1909 sezonunda, tarihi bir an yaşandı.
 
 79
-00:07:25,373 --> 00:07:28,543
+00:07:23,928 --> 00:07:27,098
 Galatasaray, şampiyonluğu kazanan ilk Türk takımı oldu.
 
 80
-00:07:30,356 --> 00:07:35,026
+00:07:28,911 --> 00:07:33,581
 Kenarda oyunu uzaktan izlemek zorunda kalan çocuklar, artık kupayı kaldırıyordu.
 
 81
-00:07:36,576 --> 00:07:40,676
+00:07:35,131 --> 00:07:39,231
 Siyah Çoraplılar'ın tek maçının üzerinden 120 yılı aşkın zaman geçti.
 
 82
-00:07:42,226 --> 00:07:46,256
+00:07:40,781 --> 00:07:44,811
 Bugün Türkiye'de milyonlarca insan, her hafta stadyumları dolduruyor.
 
 83
-00:07:47,806 --> 00:07:52,676
+00:07:46,361 --> 00:07:51,231
 Sokaklarda, okul bahçelerinde, köy meydanlarında çocuklar top peşinde koşuyor.
 
 84
-00:07:54,226 --> 00:08:00,936
+00:07:52,781 --> 00:07:59,491
 Ve bu büyük tutkunun ilk adımı, bir Kadıköy çayırında, siyah çoraplı birkaç cesur gencin hayaliyle atıldı.
 
 85
-00:08:02,486 --> 00:08:09,696
+00:08:01,041 --> 00:08:08,251
 Sizce o gün yakalanma pahasına sahaya çıkan o gençler, bugünün futbol çılgınlığını görseler ne derdi? Yorumlarda buluşalım.

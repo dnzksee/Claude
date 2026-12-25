@@ -17,12 +17,12 @@ Fuad Hüsnü ve arkadaşlarının kurduğu Black Stockings, yani Siyah Çoraplı
 02:11 Kadıköy'deki Gençler
 03:02 Gizli Hazırlık
 03:35 İlk Maç
-04:30 Baskın
-05:12 Saklı İsimler
-05:39 Okuldaki Devrim
-06:26 Özgürlük Rüzgârı
-07:08 İlk Zafer
-07:36 Bugün
+04:29 Baskın
+05:10 Saklı İsimler
+05:37 Okuldaki Devrim
+06:24 Özgürlük Rüzgârı
+07:07 İlk Zafer
+07:34 Bugün
 
 Sizce o gün yakalanma pahasına sahaya çıkan o gençler, bugünün futbol çılgınlığını görseler ne derdi? Yorumlarda buluşalım!
 
