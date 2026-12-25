@@ -17,3 +17,8 @@ Bir video için çalışma klasörü:
 
 Toplu yürütme: `TTS_SINIR=100 bash araclar/sirayla.sh` (depo kökünden). Biten dilleri atlar, çalışma klasörü yoksa hazırlar,
 her bitişte `BITTI <konu> <dil>` yazar ve dosyaları `<konu>/<dil>/` içine koyar; kota dolunca `KOTA_BITTI` ile durur (kod 3).
+
+## Ağır çekim yok (Aralık 2026)
+Kullanıcı yavaşlatılmış klipleri "donma gibi" buluyor. `kurgu_ayar.py` içinde `YAVAS_MAX = 1.08` ver; kısa (4 sn) kliplerde cümleyi
+doldurmak için `EK = {cümle: [(dosya, başlangıç, süre), ...]}` ile ikinci bir klip parçası ekle. `--plan` donma uyarısı vermeyene kadar düzenle.
+Birleştirme 25'erli gruplarla yapılır (bellek); yarıda kalan işi `KURGU_TMP=<eski kurgu_ klasörü>` ile sürdür.

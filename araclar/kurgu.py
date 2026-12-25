@@ -179,12 +179,14 @@ def plan(P, KD, SD):
 def render(P, KD, SD, cikti):
     E, A, segs, bilgi, vo, T = plan(P, KD, SD)
     print("\n".join(bilgi) or "donma yok"); print(f"süre {T:.1f} sn, {len(segs)} parça", flush=True)
-    tmp = tempfile.mkdtemp(prefix="kurgu_", dir=os.path.dirname(os.path.abspath(cikti)))
+    tmp = os.environ.get("KURGU_TMP") or tempfile.mkdtemp(prefix="kurgu_", dir=os.path.dirname(os.path.abspath(cikti)))
     # 1) parçalar
     import concurrent.futures as cf
 
     def parca(i):
         s = segs[i]; o = f"{tmp}/p{i:03d}.mp4"; d = s["L"] + X
+        if os.path.exists(o[:-4] + ".mov") and os.path.getsize(o[:-4] + ".mov") > 0 and os.environ.get("KURGU_TMP"):
+            return o[:-4] + ".mov"
         kr = "" if s.get("oran", 1) >= 0.995 else f"crop=iw:ih*{s['oran']:.4f}:0:(ih-ih*{s['oran']:.4f})/2,"
         vf = (f"{kr}setpts=PTS*{s['hiz']:.4f},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},tpad=stop_mode=clone:stop_duration=5,"
               f"trim=duration={d:.4f},setpts=PTS-STARTPTS,format=yuv420p")
@@ -196,18 +198,26 @@ def render(P, KD, SD, cikti):
         return o[:-4] + ".mov"
     with cf.ThreadPoolExecutor(4) as ex:
         dosyalar = list(ex.map(parca, range(len(segs))))
-    # 2) geçişli birleştirme
-    inp, fc, v, a = [], [], "[0:v]", "[0:a]"
-    for f in dosyalar:
-        inp += ["-i", f]
-    for i in range(1, len(segs)):
-        off = segs[i]["t"]
-        fc.append(f"{v}[{i}:v]xfade=transition=fade:duration={X:.4f}:offset={off:.4f}[v{i}]")
-        fc.append(f"{a}[{i}:a]acrossfade=d={X:.4f}[a{i}]")
-        v, a = f"[v{i}]", f"[a{i}]"
+    # 2) geçişli birleştirme (bellek için 25'erli parçalar hâlinde)
+    def zincir(liste, offs, out):
+        inp, fc, v, a = [], [], "[0:v]", "[0:a]"
+        for f in liste:
+            inp += ["-i", f]
+        for i in range(1, len(liste)):
+            fc.append(f"{v}[{i}:v]xfade=transition=fade:duration={X:.4f}:offset={offs[i]:.4f}[v{i}]")
+            fc.append(f"{a}[{i}:a]acrossfade=d={X:.4f}[a{i}]")
+            v, a = f"[v{i}]", f"[a{i}]"
+        if len(liste) == 1:
+            fc = ["[0:v]null[vo]", "[0:a]anull[ao]"]; v, a = "[vo]", "[ao]"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", v, "-map", a,
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", out], check=True)
+    P_ = 25; parcalar_ = []
+    for c0 in range(0, len(segs), P_):
+        idx = list(range(c0, min(c0 + P_, len(segs))))
+        o = f"{tmp}/grup{c0:03d}.mov"
+        zincir([dosyalar[i] for i in idx], [segs[i]["t"] - segs[c0]["t"] for i in idx], o); parcalar_.append((c0, o))
     taban = f"{tmp}/taban.mov"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", v, "-map", a,
-                    "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", taban], check=True)
+    zincir([o for _, o in parcalar_], [segs[c0]["t"] for c0, _ in parcalar_], taban)
     # 3) üst katmanlar
     ov = []   # (png, başla, bitir)
     k0 = segs[0]["t"]
