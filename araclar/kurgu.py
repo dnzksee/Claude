@@ -154,17 +154,22 @@ def plan(P, KD, SD):
         else:
             f = klip(eslesme[str(k)][A.SECIM.get(k, 0)])
             b, dmax = A.KES.get(k, (0.0, None)); dmax = dmax or (sure(f) - b)
-            L = max(min(5, dmax * 1.35), L0)
-        mx = A.YAVAS.get(k, 1.5)
-        b2, oran = bantsiz(f, b, min(dmax, L + X), mx)
-        if b2 != b:
-            dmax -= (b2 - b); b = b2
-        hiz = min(max(1.0, (L + X) / dmax), mx)
-        bekle = (L + X) - dmax * hiz
-        if bekle > 0.3:
-            bilgi.append(f"⚠ DONMA cümle {k}: {bekle:.1f} sn bekleme (klip {dmax:.1f} sn, yavaşlatma {hiz:.2f})")
-        segs.append(dict(dosya=f, bas=b, L=L, hiz=hiz, oran=oran, ses=0.0 if k in A.SESSIZ else 1, cumle=k, kart=A.KARTLAR.get(k),
-                         kapanis=(k == n)))
+            L = max(min(5, dmax * min(1.35, A.YAVAS.get(k, getattr(A, "YAVAS_MAX", 1.5))) - X), L0)
+        mx = A.YAVAS.get(k, getattr(A, "YAVAS_MAX", 1.5))
+        parcalar = [(f, b, dmax)] + [(klip(ef), eb, ed if ed else sure(klip(ef)) - eb) for ef, eb, ed in getattr(A, "EK", {}).get(k, [])]
+        D = sum(p[2] for p in parcalar); kalan = L
+        for j, (f, b, dmax) in enumerate(parcalar):
+            Lj = kalan if j == len(parcalar) - 1 else round(L * dmax / D, 3); kalan -= Lj
+            b2, oran = bantsiz(f, b, min(dmax, Lj + X), mx)
+            if b2 != b:
+                dmax -= (b2 - b); b = b2
+            hiz = min(max(1.0, (Lj + X) / dmax), mx)
+            bekle = (Lj + X) - dmax * hiz
+            if bekle > 0.3:
+                bilgi.append(f"⚠ DONMA cümle {k}: {bekle:.1f} sn bekleme (klip {dmax:.1f} sn, yavaşlatma {hiz:.2f})")
+            ilk = j == 0
+            segs.append(dict(dosya=f, bas=b, L=Lj, hiz=hiz, oran=oran, ses=0.0 if k in A.SESSIZ else 1, cumle=k if ilk else None,
+                             kart=A.KARTLAR.get(k) if ilk else None, kapanis=(k == n) if ilk else False, ek=not ilk))
     t = 0.0
     for s in segs:
         s["t"] = t; t += s["L"]
@@ -205,7 +210,7 @@ def render(P, KD, SD, cikti):
                     "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "pcm_s16le", taban], check=True)
     # 3) üst katmanlar
     ov = []   # (png, başla, bitir)
-    k0 = segs[0]["t"]; Lk = sum(s["L"] for s in segs if s.get("cumle") is None and not s.get("baslik")) + segs[0]["L"]
+    k0 = segs[0]["t"]
     if A.KANCA_YAZI:
         yari = LEAD + vo[0] * 0.5
         ov.append((png(f"{tmp}/k1.png", lambda im: yazi(im, A.KANCA_YAZI[0], W / 2, 170, 120, ALTIN)), 0.3, yari))
