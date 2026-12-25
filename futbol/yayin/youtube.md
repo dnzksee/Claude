@@ -50,3 +50,15 @@ Osmanlı'da Türk gençlerinin futbol oynaması yasaktı, polis sahayı bastı! 
 1901'de Kadıköy'de sahaya çıkan Siyah Çoraplılar, tek maçın ardından polisten kaçmak zorunda kaldı. Hikâyenin tamamı kanalda! #futbol #tarih #siyahçoraplılar #osmanlı #kroniknâme #shorts
 ```
 Kapak: short_kapak.png (Instagram/TikTok/Facebook; YouTube'da ilk kareyi seç).
+
+---
+## SHORT 2 (38 sn)
+**Başlık**
+```
+Futbol oynadıkları için polis sahayı bastı! Osmanlı'da ilk Türk takımının gizli hikâyesi 🚨⚽ #shorts
+```
+**Açıklama**
+```
+1901, Kadıköy. Saray futbolu gizli örgüt sanıyordu! Siyah Çoraplılar tek maç oynadı, ardından polis geldi ve Fuad Hüsnü sorguya götürüldü. Hikâyenin tamamı kanalda! #futbol #tarih #siyahçoraplılar #osmanlı #kroniknâme #shorts
+```
+Kapak: short2_kapak.png

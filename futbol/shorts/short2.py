@@ -1,0 +1,4 @@
+KANCA = "FUTBOL OYNADILAR, POLİS BASTI!"
+PARCALAR = [(47, 'gemini_generated_video_fd6990b9.mp4', 0.0, 0.78), (48, 'Men_running_with_football_49127a33_1080p.mp4', 0.3, 0.5), (49, 'authenticated_video_5d24b127d70b3932a49e9b3225365adec2aac15c6aa5e9730535dd6d0812a0d6.mp4', 2.5, 0.6), (19, 'authenticated_video_2c09d99b595287bb84b2512a738785c530156196df9d59436b9b17209afd54e5.mp4', 0.0, 0.5), (24, 'authenticated_video_e716e939aacebc8dd325a1f07c9f1ec29d3d42cb7e72c536e1c19aa4faf8b8a1.mp4', 0.0, 0.5), (29, 'authenticated_video_80a97e8d9ffea2b8c17e734bd0aaf8b8abddcff44308fdd2a0dc963be830a801.mp4', 5.0, 0.5), (32, 'authenticated_video_21c39f18e37ad13c81254a9d9bbadecd5475cf83ec4a8f6e230651670bbc8e4e.mp4', 0.0, 0.5), (41, 'gemini_generated_video_ea1f588e.mp4', 0.0, 0.5), (53, 'authenticated_video_059e2b2dabf8417f79bbba684ba18875016e51a5f4113d324f940c6ab47f4a8d.mp4', 3.0, 0.5)]
+BUYUK = {19: "GİZLİ\nÖRGÜT?", 29: "SİYAH\nÇORAPLILAR!", 53: "İLK TÜRK\nTAKIMI!"}
+KANCA_Y = 1300
