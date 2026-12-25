@@ -27,14 +27,14 @@ def font(boy, agirlik=b"ExtraBold"):
     f = ImageFont.truetype(FONT, boy); f.set_variation_by_name(agirlik); return f
 
 
-def yazi(im, metin, cx, cy, boy, renk=BEYAZ, max_w=1700, golge=True):
+def yazi(im, metin, cx, cy, boy, renk=BEYAZ, max_w=1700, golge=True, kontur=True):
     while True:
         f = font(boy); x0, y0, x1, y1 = ImageDraw.Draw(im).textbbox((0, 0), metin, font=f)
         if x1 - x0 <= max_w or boy < 30:
             break
         boy -= 4
     x, y = cx - (x1 - x0) / 2 - x0, cy - (y1 - y0) / 2 - y0
-    st = max(4, boy // 10)
+    st = max(4, boy // 10) if kontur else 0
     if golge:
         g = Image.new("RGBA", im.size, (0, 0, 0, 0))
         ImageDraw.Draw(g).text((x + boy * .05, y + boy * .07), metin, font=f, fill=(0, 0, 0, 170), stroke_width=st, stroke_fill=(0, 0, 0, 170))
@@ -86,9 +86,9 @@ def kart_png(yol, ust, buyuk, alt):
         d.rounded_rectangle((300, 250, 1620, 830), 48, fill=(250, 238, 210, 238), outline=MUREKKEP, width=10)
         d.rounded_rectangle((330, 280, 1590, 800), 34, outline=(190, 140, 60, 255), width=4)
         im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 90))); im.alpha_composite(p)
-        if ust: yazi(im, ust, W / 2, 360, 70, MUREKKEP, 1150, golge=False)
+        if ust: yazi(im, ust, W / 2, 355, 78, MUREKKEP, 1150, golge=False, kontur=False)
         yazi(im, buyuk, W / 2, 530, 170, ALTIN, 1180)
-        if alt: yazi(im, alt, W / 2, 710, 60, (120, 70, 40), 1150, golge=False)
+        if alt: yazi(im, alt, W / 2, 712, 68, (95, 50, 25), 1150, golge=False, kontur=False)
     return png(yol, ciz)
 
 
