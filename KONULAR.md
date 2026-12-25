@@ -15,6 +15,7 @@ Durum: ✅ yapıldı · 🎬 yapılıyor · ⬜ sırada
 ## Türk ve Osmanlı tarihi
 - ✅ İlk Türk Futbol Takımı: Siyah Çoraplılar (1901) — "Futbol oynamak yasaktı."
 - ✅ Göbeklitepe (MÖ 9600) — "Piramitlerden 7000 yıl önce yapılan tapınak."
+- 🎬 Samsun'a Çıkış (19 Mayıs 1919) — "Yaşlı bir gemi, sessizce İstanbul'dan ayrıldı."
 - ⬜ Hezarfen Ahmed Çelebi — "Bir adam kanat taktı ve Boğaz'ı uçarak geçti… mi?"
 - ⬜ Piri Reis Haritası — "500 yıllık bir haritada henüz keşfedilmemiş bir kıta mı vardı?"
 - ⬜ Osmanlı'nın Hint Okyanusu Seferi — "Osmanlı donanması Hindistan'a kadar gitti."
