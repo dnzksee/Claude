@@ -1,0 +1,5 @@
+"""Samsun'a Çıkış — Short (~40 sn)."""
+KANCA = "İŞGAL ALTINDA GİZLİ YOLCULUK!"
+PARCALAR = [(6, 'authenticated_video_6ec19e273208039a8d61e5edf90782767ab9724f15344d7228ead2e8c2de9399.mp4', 0.0, 0.45), (12, 'authenticated_video_f99329664ff8ab7df39fea7c0ca33dd1a5bc3ca5cdde3db1df44b3ffbaa3cf10.mp4', 0.0, 0.52), (38, 'authenticated_video_ea5e96ce3a6514fc61aef2ddd7f1b2ce00e83ba6a33a7e7d85d924f9d13d5503.mp4', 0.0, 0.57), (44, 'authenticated_video_7371e1cb002463ae1e0c363b93b54a9e63c1a903c21c8094ccc9f08e36f4cc53.mp4', 0.0, 0.6), (50, 'authenticated_video_4b97081ba79fc88d2d2c7409bb23db976b56f300845417f53f5e51a535969d94.mp4', 0.0, 0.4), (53, 'authenticated_video_9ff8a681acbd54ea70d35d0e1e23d974f685aff9a037b8a579493dd3f91f1cd0.mp4', 3.0, 0.5), (60, 'authenticated_video_ef11fb7c23a5c1c22a59eb3c3195b29c122dc9ab3aa4cbf1df127558c8d19ca0.mp4', 0.0, 0.6), (63, 'authenticated_video_d630bc8f677f95fe0692c04c45e9200d7572ef0094f9cca9bd335d413c9e7371.mp4', 5.0, 0.5), (79, 'authenticated_video_f60469f632ea636ac31ef617e1862de838459eaaf2533fe93aeb5f961738cab9.mp4', 0.0, 0.5)]
+BUYUK = {12: "GELDİKLERİ GİBİ\nGİDERLER!", 60: "19 MAYIS\n1919", 79: "GELDİKLERİ GİBİ\nGİTTİLER!"}
+KANCA_Y = 1300
