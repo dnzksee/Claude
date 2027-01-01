@@ -15,3 +15,4 @@ tarim/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 kaspar/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 flannan/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 futbol/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
+samsun/*_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
