@@ -22,7 +22,7 @@ Mondros'tan İzmir'in işgaline, Dokuzuncu Ordu Müfettişliği'nden Karadeniz'd
 05:15 Samsun Sabahı
 06:02 İlk Adımlar
 06:55 Bir Milletin Uyanışı
-07:40 Bugün
+07:39 Bugün
 
 Sizce Bandırma'nın güvertesinde ufka bakarken, Mustafa Kemal neler düşünüyordu? Yorumlarda buluşalım!
 
